@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE (AI & ML) SGPA Matrix - 3rd & 4th Semester</title>
+    <style>
+        :root {
+            --bg-color: #030712;
+            --panel-bg: rgba(17, 24, 39, 0.7);
+            --accent-cyan: #06b6d4;
+            --accent-blue: #3b82f6;
+            --accent-glow: rgba(6, 182, 212, 0.4);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Scientific Neural Network / Cyber Grid Background FX */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+                linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            z-index: -1;
+        }
+
+        .container {
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(6, 182, 212, 0.05);
+            width: 100%;
+            max-width: 800px;
+            position: relative;
+        }
+
+        /* AI Sci-Fi Header Logo / Badge */
+        .ai-header-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px var(--accent-glow);
+            animation: pulse-glow 3s infinite alternate;
+        }
+
+        .ai-logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 10px rgba(6, 182, 212, 0.3); }
+            100% { box-shadow: 0 0 25px rgba(6, 182, 212, 0.7); }
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-step {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(3, 7, 18, 0.6);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        select option {
+            background: #0f172a;
+            color: #fff;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: #fff;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(6, 182, 212, 0.5);
+        }
+
+        #subjects-section {
+            display: none;
+        }
+
+        .welcome-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(6, 182, 212, 0.05);
+            border-left: 4px solid var(--accent-cyan);
+            padding: 12px 18px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+        }
+
+        .subjects-container {
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Custom scrollbar for scientific aesthetic */
+        .subjects-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .subjects-container::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+        .subjects-container::-webkit-scrollbar-thumb {
+            background: rgba(6, 182, 212, 0.3);
+            border-radius: 4px;
+        }
+
+        .subject-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 14px 18px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s ease;
+        }
+
+        .subject-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(6, 182, 212, 0.2);
+        }
+
+        .subject-meta {
+            flex: 2;
+        }
+
+        .subject-meta h4 {
+            font-size: 0.95rem;
+            color: #f8fafc;
+            margin-bottom: 3px;
+        }
+
+        .subject-badges {
+            display: flex;
+            gap: 8px;
+            font-size: 0.75rem;
+        }
+
+        .badge-code {
+            color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .badge-credit {
+            color: #a78bfa;
+            background: rgba(167, 139, 250, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .subject-card select {
+            flex: 1;
+            max-width: 170px;
+            padding: 10px;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .result-box {
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(59, 130, 246, 0.1));
+            border: 1px solid var(--accent-cyan);
+            border-radius: 14px;
+            padding: 1.5rem;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .result-gpa {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #22d3ee;
+            text-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+        }
+
+        .result-details {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--accent-cyan);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="ai-header-badge">
+            <div class="ai-logo-icon">
+                <!-- Neural Network SVG Motif -->
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm1-13h-2v3H8v2h3v3h2v-3h3v-2h-3z"/>
+                </svg>
+            </div>
+            <div>
+                <h1>CSE (AI & ML) Matrix</h1>
+                <div class="subtitle">Autonomous Grade Evaluation System</div>
+            </div>
+        </div>
+
+        <!-- Step 1: Student Information & Semester Setup -->
+        <div id="setup-section" class="form-step">
+            <div>
+                <label for="student-name">Student Full Name</label>
+                <input type="text" id="student-name" placeholder="Enter student name" required>
+            </div>
+
+            <div>
+                <label for="semester-select">Target Academic Semester</label>
+                <select id="semester-select">
+                    <option value="3">3rd Semester (Admission Batch: 2023-24)</option>
+                    <option value="4">4th Semester (Admission Batch: 2023-24)</option>
+                </select>
+            </div>
+
+            <button class="btn" id="next-btn">Initialize Semester Matrix</button>
+        </div>
+
+        <!-- Step 2: Fixed Subject & Grade Assignment Module -->
+        <div id="subjects-section">
+            <div class="welcome-banner" id="welcome-msg"></div>
+            
+            <div class="subjects-container" id="subjects-container">
+                <!-- Injected via JavaScript based on official syllabus structure -->
+            </div>
+
+            <button class="btn" id="calc-btn" style="margin-top: 1.5rem;">Compute SGPA</button>
+        </div>
+
+        <!-- Result Section -->
+        <div class="result-box" id="result-container">
+            <div class="result-title" id="result-title-label">Semester Performance Index</div>
+            <div class="result-gpa" id="final-score">0.00</div>
+            <div class="result-details" id="result-breakdown"></div>
+            <button class="back-link" id="reset-btn">← Recalculate / Change Semester</button>
+        </div>
+    </div>
+
+    <script>
+        // Official Syllabus Data Source for B.Tech CSE (AI & ML) 3rd and 4th Semesters
+        const semesterData = {
+            "3": [
+                { code: "BH2459", name: "Mathematics – III", credits: 3 },
+                { code: "CS2101", name: "Object Oriented Design and Programming", credits: 3 },
+                { code: "CS2103", name: "Algorithm Analysis and Design", credits: 3 },
+                { code: "CS2105", name: "Operating System", credits: 3 },
+                { code: "CS2107", name: "Data Analysis and Interpretation", credits: 2 },
+                { code: "BH2439", name: "Engineering Economics", credits: 2 },
+                { code: "CS2501", name: "Object Oriented Programming Laboratory", credits: 1.5 },
+                { code: "CS2503", name: "Algorithm Analysis and Design Laboratory", credits: 1.5 },
+                { code: "CS2505", name: "Linux System Programming Laboratory", credits: 1.5 },
+                { code: "CS2507", name: "Data Analysis and Interpretation Laboratory", credits: 1.5 }
+            ],
+            "4": [
+                { code: "CS2102", name: "Computer Organization and Architecture", credits: 3 },
+                { code: "CS2112", name: "Artificial Intelligence", credits: 3 },
+                { code: "CS2106", name: "Discrete Mathematics", credits: 3 },
+                { code: "CS2108", name: "Database System", credits: 3 },
+                { code: "CS2110", name: "Fundamental to Cloud Computing Technology", credits: 2 },
+                { code: "BH2437", name: "Organizational Behaviour", credits: 2 },
+                { code: "CS2502", name: "Computer Organization Laboratory", credits: 1.5 },
+                { code: "CS2510", name: "Artificial Intelligence Laboratory", credits: 1.5 },
+                { code: "CS2504", name: "Java Laboratory", credits: 1.5 },
+                { code: "CS2506", name: "Database System Laboratory", credits: 1.5 }
+            ]
+        };
+
+        // Standard 10-Point Grading Scale Mapping
+        const gradePointsMap = {
+            "O": 10,
+            "A+": 9,
+            "A": 8,
+            "B+": 7,
+            "B": 6,
+            "C": 5,
+            "P": 4,
+            "F": 0
+        };
+
+        const nextBtn = document.getElementById('next-btn');
+        const setupSection = document.getElementById('setup-section');
+        const subjectsSection = document.getElementById('subjects-section');
+        const subjectsContainer = document.getElementById('subjects-container');
+        const welcomeMsg = document.getElementById('welcome-msg');
+        const calcBtn = document.getElementById('calc-btn');
+        const resultContainer = document.getElementById('result-container');
+        const resultBreakdown = document.getElementById('result-breakdown');
+        const finalScore = document.getElementById('final-score');
+        const resetBtn = document.getElementById('reset-btn');
+
+        let studentName = "";
+        let currentSemester = "";
+
+        nextBtn.addEventListener('click', function() {
+            studentName = document.getElementById('student-name').value.trim();
+            currentSemester = document.getElementById('semester-select').value;
+
+            if (!studentName) {
+                alert("Please input the student profile name.");
+                return;
+            }
+
+            welcomeMsg.innerHTML = `<span><strong>Candidate:</strong> ${studentName}</span><span><strong>Sem:</strong> ${currentSemester}nd/rd/th</span>`;
+            
+            subjectsContainer.innerHTML = "";
+            const subjects = semesterData[currentSemester];
+
+            subjects.forEach((subj) => {
+                const card = document.createElement('div');
+                card.classList.add('subject-card');
+                
+                card.innerHTML = `
+                    <div class="subject-meta">
+                        <h4>${subj.name}</h4>
+                        <div class="subject-badges">
+                            <span class="badge-code">${subj.code}</span>
+                            <span class="badge-credit">Credits: ${subj.credits}</span>
+                        </div>
+                    </div>
+                    <select class="grade-select" data-credits="${subj.credits}">
+                        <option value="" disabled selected>Grade</option>
+                        <option value="O">O (10)</option>
+                        <option value="A+">A+ (9)</option>
+                        <option value="A">A (8)</option>
+                        <option value="B+">B+ (7)</option>
+                        <option value="B">B (6)</option>
+                        <option value="C">C (5)</option>
+                        <option value="P">P (4)</option>
+                        <option value="F">F (0)</option>
+                    </select>
+                `;
+                subjectsContainer.appendChild(card);
+            });
+
+            setupSection.style.display = 'none';
+            subjectsSection.style.display = 'block';
+            resultContainer.style.display = 'none';
+        });
+
+        calcBtn.addEventListener('click', function() {
+            const gradeSelects = document.querySelectorAll('.grade-select');
+            let totalWeightedPoints = 0;
+            let totalEarnedCredits = 0;
+            let allFilled = true;
+
+            gradeSelects.forEach(select => {
+                const grade = select.value;
+                const credits = parseFloat(select.getAttribute('data-credits'));
+
+                if (!grade) {
+                    allFilled = false;
+                } else {
+                    const point = gradePointsMap[grade];
+                    totalWeightedPoints += credits * point;
+                    totalEarnedCredits += credits;
+                }
+            });
+
+            if (!allFilled) {
+                alert("Please allocate grades across all subjects in the semester matrix.");
+                return;
+            }
+
+            if (totalEarnedCredits > 0) {
+                const sgpa = (totalWeightedPoints / totalEarnedCredits).toFixed(2);
+                finalScore.textContent = sgpa;
+                resultBreakdown.textContent = `${studentName} • Total Cumulative Credits Evaluated: ${totalEarnedCredits}`;
+                
+                subjectsSection.style.display = 'none';
+                resultContainer.style.display = 'block';
+            }
+        });
+
+        resetBtn.addEventListener('click', function() {
+            resultContainer.style.display = 'none';
+            setupSection.style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
